@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Your online server link (Render). The GitHub "Build APK" form can fill this in for you. -->
+    <string name="default_server_url" translatable="false">https://YOUR-APP.onrender.com</string>
+</resources>

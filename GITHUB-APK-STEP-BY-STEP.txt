@@ -1,0 +1,50 @@
+BEAT ALARM - ANDROID APK GITHUB SE BANANA (STEP BY STEP)
+=========================================================
+Yeh asal Android app hai (browser wali nahi). Background mein chalti hai (notification ke saath), phone ka GPS har second check karti hai,
+beat se 15 meter se zyada 4 second bahar rehne par alarm bajati hai, aur beat mein wapis aate hi band kar deti hai.
+APK GitHub ke server par khud banta hai - aap ke computer par kuch install nahi karna.
+
+PEHLE ZAROORI CHEEZ
+  Server online hona chahiye (rickshaw-tracker-mobile package, Render par). Uska link chahiye, maslan https://beat-alarm.onrender.com
+
+PART 1 - GITHUB PAR FILES DAALNA (sirf ek dafa)
+  1. github.com par muft account banayein.
+  2. Upar "+" > "New repository". Name: beat-alarm-android. "Public" chunein (taa ke drivers APK download kar sakein;
+     is mein sirf app ka code hai - koi data, phone number ya map nahi). "Create repository".
+  3. "uploading an existing file" par click karein.
+  4. Is zip ko unzip karein. Folder ke ANDAR ki sab cheezein (app, .github, settings.gradle, build.gradle, gradle.properties waghera)
+     select kar ke browser mein drag-drop kar dein. Neeche "Commit changes" dabayein.
+  5. Agar ".github" folder upload na hua ho (kuch computers chhupe folder nahi uthate):
+     "Add file" > "Create new file" > naam mein yeh likhein:  .github/workflows/build-apk.yml
+     aur zip mein mojood build-apk.yml ka poora matan wahan paste kar ke Commit karein.
+
+PART 2 - APK BANANA
+  1. Repository mein upar "Actions" tab kholein. Agar "I understand my workflows, go ahead and enable them" likha ho to dabayein.
+  2. Left mein "Build APK" chunein > right mein "Run workflow" > "server_url" ke khaane mein apna Render link likhein
+     (maslan https://beat-alarm.onrender.com) > hara "Run workflow" button.
+  (Files upload hote hi ek khud-bakhud build bhi chal jata hai jis mein link nahi hota - usay nazar-andaz karein.)
+  3. 5 se 10 minute intezar karein. Peela gola = ban raha hai, hara tick = ban gaya. Agar laal X aaye to us run par click kar ke
+     laal wali line ka screenshot mujhe bhej dein.
+  4. APK milne ki jagah:
+       a) Repository ke pehle page par right side "Releases" > "Beat Alarm - latest APK" > beat-alarm.apk par click = download.
+          Seedha link:  https://github.com/AAPKA-USERNAME/beat-alarm-android/releases/latest/download/beat-alarm.apk
+       b) Ya Actions > us run par click > neeche "Artifacts" > beat-alarm-apk (zip, andar apk).
+
+PART 3 - DRIVERS KE PHONE MEIN INSTALL
+  1. Upar wala seedha link WhatsApp par bhej dein. Driver phone ke Chrome mein kholay, beat-alarm.apk download kare.
+  2. Download hui file par tap > "Install". Phone "Install unknown apps" ki ijazat mange to "Settings" > is browser/WhatsApp ke liye
+     "Allow from this source" on kar ke wapis aayein aur Install dabayein. (Play Protect "unsafe" kahe to "Install anyway / More details > Install anyway".)
+  3. App kholein > apna rickshaw chunein > "شروع کریں".
+  4. Phone jo poochay uske jawab:
+       - Location: "While using the app / Allow" (precise location) ... ZAROORI
+       - Notifications: Allow
+       - Battery: "Allow / اجازت دیں" (taa ke phone app band na kare)
+  5. Ho gaya. Ab app screen band karne ya doosri app par jane ke baad bhi chalti rahti hai (upar notification "بیٹ الارم چل رہا ہے" rehti hai).
+     Band karne ke liye app mein "رکشہ تبدیل / بند کریں".
+
+KUCH PHONES PAR (Xiaomi, Oppo, Vivo, Infinix, Tecno, Samsung): phone ka "battery saver" app ko band kar deta hai.
+  Settings > Apps > Beat Alarm > Battery > "No restrictions / Unrestricted" aur "Autostart" on karein. Phir recent apps mein app ko "lock" kar dein.
+
+SERVER KA LINK BADALNA HO: dobara Actions > Run workflow mein naya link dein aur nayi APK install karein, ya app ke setup screen par
+  "بیٹ الارم" likhay hue naam ko lamba dabayein - link ka khaana khul jata hai.
+Naya map/rickshaw: server wale package mein badalne ke baad app 10 minute ke andar khud naye beats utha leti hai (APK dobara banane ki zaroorat nahi).

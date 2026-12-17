@@ -1,0 +1,68 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: "Apna Render link (maslan https://beat-alarm.onrender.com) - khali chor sakte hain"
+        required: false
+        default: ""
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code download karo
+        uses: actions/checkout@v4
+
+      - name: Server ka link app mein daalo
+        env:
+          SERVER_URL: ${{ github.event.inputs.server_url }}
+        run: |
+          if [ -n "$SERVER_URL" ]; then
+            sed -i "s#https://YOUR-APP.onrender.com#${SERVER_URL}#" app/src/main/res/values/config.xml
+          fi
+          grep default_server_url app/src/main/res/values/config.xml
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.5"
+
+      - name: APK banao
+        run: gradle --no-daemon assembleDebug
+
+      - name: APK ka naam theek karo
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/debug/app-debug.apk out/beat-alarm.apk
+          ls -la out
+
+      - name: APK download ke liye rakho (Actions page se)
+        uses: actions/upload-artifact@v4
+        with:
+          name: beat-alarm-apk
+          path: out/beat-alarm.apk
+
+      - name: APK ka seedha download link (Releases page)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "Beat Alarm - latest APK"
+          body: "Yeh file phone mein install karein: beat-alarm.apk"
+          files: out/beat-alarm.apk
+          make_latest: "true"
